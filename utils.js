@@ -2,6 +2,7 @@ const url = "./data.json";
 
 // Initial fetch of recipes
 const fetchRecipes = async (targetElement) => {
+    if(!targetElement) return [];
     // first/initial stage of loading
     targetElement.innerHTML = `<li>Loading...</li>`;
     try {
@@ -10,8 +11,9 @@ const fetchRecipes = async (targetElement) => {
         const recipes = await resp.json();
         return recipes; 
     } catch (error) {
-        console.log(error);
-         targetElement.innerHTML = `<li>Ooops! There was an error.</li>`;
+        console.error(error);
+        targetElement.innerHTML = `<li>Ooops! There was an error.</li>`;
+        return [];
     }
 }
 
@@ -52,11 +54,11 @@ const displayRecipes = (list, targetElement) => {
 
 // Initial fetch of recipes and finding the one by ID
 const fetchRecipeAndFindOne = async (targetElement) => {
+    if(!targetElement) return undefined;
     // first/initial stage of loading
     targetElement.innerHTML = `<p>Loading...</p>`;
     try {
          // pull out id of specific object
-        // console.log(window.location.search)
         const params = new URLSearchParams(window.location.search);
         const id = +params.get("id");
         
@@ -75,8 +77,11 @@ const fetchRecipeAndFindOne = async (targetElement) => {
         return singleRecipe; 
         
     } catch (error) {
-        console.log(error);
-        targetElement.innerHTML = `<p>Ooops! There was an error.</p>`;
+        console.error(error);
+        if(targetElement) {
+          targetElement.innerHTML = `<p>Ooops! There was an error.</p>`;
+        }
+        return undefined;
     }
 }
 

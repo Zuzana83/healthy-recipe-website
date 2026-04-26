@@ -14,48 +14,9 @@ const init = async () => {
     displayRecipes(recipes, recipesListEl);
 };
 
-init();
-
-const closeAllDropdowns = () => {
-    toggleButtons.forEach(btn => {
-        btn.setAttribute('aria-expanded', false);
-        btn.nextElementSibling.hidden = true;
-    });
-};
-
-toggleButtons.forEach(btn => {
-    btn.addEventListener("click", () => {
-    const isExpanded = btn.getAttribute('aria-expanded') === 'true';
-    closeAllDropdowns();
-    if(!isExpanded) {
-      btn.setAttribute('aria-expanded', true);
-      btn.nextElementSibling.hidden = false; 
-    }
- });
-});
-
-dropdownLists.forEach(list => {
-  list.addEventListener("click", function(e) {
-  const listElement= e.target.closest("li");
- 
-  if(listElement) {
-      const filterName = listElement.parentElement.dataset.filter;
-      const filterValue = listElement.dataset.value;
-      if(filterName === "prepTime") {
-        selectedPrepValue = filterValue;
-      }
-      if(filterName === "cookTime") {
-        selectedCookValue = filterValue;
-      }
-
-      // update button text
-      const button = listElement.parentElement.previousElementSibling;
-      button.innerHTML = `<span>${filterValue} minutes</span><span><img src="./assets/images/icon-chevron-down.svg" alt=""></span>`;
-    //   closeAllDropdowns();
-      applyFilter();
-    }
-  })
-});
+if(recipesListEl) {
+  init();
+}
 
 // General filter function on any select or input
 const applyFilter = () => {
@@ -77,7 +38,50 @@ const applyFilter = () => {
     displayRecipes(results, recipesListEl);
 }
 
-filterFormEl.addEventListener("input", applyFilter);
+const closeAllDropdowns = () => {
+    toggleButtons.forEach(btn => {
+        btn.setAttribute('aria-expanded', String(false));
+        btn.nextElementSibling.hidden = true;
+    });
+};
+
+toggleButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+    const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+    closeAllDropdowns();
+    if(!isExpanded) {
+      btn.setAttribute('aria-expanded', String(true));
+      btn.nextElementSibling.hidden = false; 
+    }
+ });
+});
+
+dropdownLists.forEach(list => {
+  list.addEventListener("click", function(e) {
+  const listElement = e.target.closest("li");
+ 
+  if(listElement) {
+      const filterName = listElement.parentElement.dataset.filter;
+      const filterValue = listElement.dataset.value;
+      if(filterName === "prepTime") {
+        selectedPrepValue = filterValue;
+      }
+      if(filterName === "cookTime") {
+        selectedCookValue = filterValue;
+      }
+
+      // update button text
+      const button = listElement.parentElement.previousElementSibling;
+      button.innerHTML = `<span>${filterValue} minutes</span><span><img src="./assets/images/icon-chevron-down.svg" alt=""></span>`;
+    //   closeAllDropdowns();
+      applyFilter();
+    }
+  })
+});
+
+if(filterFormEl) {
+  filterFormEl.addEventListener("input", applyFilter);
+}
 
 clearBtns.forEach(btn => {
   btn.addEventListener("click", function(e) {
@@ -113,7 +117,6 @@ document.addEventListener("keydown", function(e) {
 
     if(e.key === "Enter") {
         const focusedEl = document.activeElement;
-        console.log(focusedEl);
         
         if(focusedEl.tagName === "LI") {
             focusedEl.click();

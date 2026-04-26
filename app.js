@@ -4,7 +4,9 @@ const mobileMenuAside = document.getElementById("mobileMenu");
 
 
 // Toggle menu navigation on mobile
-menuBtnEl.addEventListener("click", function() {
-    mobileMenuAside.classList.toggle("show");
-});
+if(menuBtnEl && mobileMenuAside) {
+    menuBtnEl.addEventListener("click", function() {
+        mobileMenuAside.classList.toggle("show");
+    })  
+}
 

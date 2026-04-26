@@ -21,4 +21,6 @@ const init = async () => {
     
 }
 
-init();
+if(recipeDetailsEl) {
+  init();
+}
