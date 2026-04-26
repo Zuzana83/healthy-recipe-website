@@ -21,20 +21,23 @@ if(recipesListEl) {
 // General filter function on any select or input
 const applyFilter = () => {
     // read values from input and select
-    const inputSearchEl = document.getElementById("searchTerm").value.toLowerCase();
+    const searchEl = document.getElementById("searchTerm");
+    if(!searchEl) return;
+    const inputSearchEl = searchEl.value.toLowerCase();
 
     // filter
-    let results = recipes.filter(recipe => {
-      
-        const timeValue = selectedCookValue;
-        const prepValue = selectedPrepValue;
-        
-        const prepMatches = prepValue === "" || recipe.prepMinutes <= +prepValue;
-        const cookMatches = timeValue === "" || recipe.cookMinutes <= +timeValue;
+        let results = recipes.filter(recipe => {
+          
+            const timeValue = selectedCookValue;
+            const prepValue = selectedPrepValue;
+            
+            const prepMatches = prepValue === "" || recipe.prepMinutes <= +prepValue;
+            const cookMatches = timeValue === "" || recipe.cookMinutes <= +timeValue;
 
-        return (recipe.title.toLowerCase().includes(inputSearchEl) || recipe.ingredients.some(item => item.toLowerCase().includes(inputSearchEl))) && (prepMatches) && (cookMatches); 
-    });
-    
+            return (recipe.title.toLowerCase().includes(inputSearchEl) || recipe.ingredients.some(item => item.toLowerCase().includes(inputSearchEl))) && (prepMatches) && (cookMatches); 
+        });
+
+
     displayRecipes(results, recipesListEl);
 }
 
@@ -63,6 +66,8 @@ dropdownLists.forEach(list => {
   if(listElement) {
       const filterName = listElement.parentElement.dataset.filter;
       const filterValue = listElement.dataset.value;
+      if(!filterValue) return;
+      
       if(filterName === "prepTime") {
         selectedPrepValue = filterValue;
       }
